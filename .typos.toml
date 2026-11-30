@@ -1,0 +1,9 @@
+[files]
+extend-exclude = ["test/test_unicode_forms.rb"]
+
+[default]
+extend-ignore-re = ["Ned Konz"]
+
+[default.extend-identifiers]
+
+[default.extend-words]

@@ -1,4 +1,4 @@
-# hoe-halostatue Changelog
+# `hoe-halostatue` Changelog
 
 ## 3.0.2 / 2026-09-20
 

@@ -1,0 +1,38 @@
+# Regexes which if matched by a file path will always be excluded from
+# getting a license header
+excludes:
+  - \.gitignore
+  - .*lock
+  - \.git/.*
+  - \.github/(FUNDING|dependabot).yml
+  - \.licensure\.yml
+  - .*\.gemspec
+  - README.*
+  - LICEN[CS]E.*
+  - licenses/.*
+  - .*\.(md|rst|txt)
+
+# Definition of the licenses used on this project and to what files
+# they should apply.
+#
+# No default license configuration is provided. This section must be
+# configured by the user.
+#
+# Make sure to delete the [] below when you add your configs.
+licenses: 
+  - files: any
+    ident: MIT
+    authors:
+      - name: Austin Ziegler
+    template: |
+      Copyright 2022-[year] [name of author]. Use of this source code is governed by the
+      [ident] license found in the LICENCE.md file.
+    unwrap_text: false
+
+comments:
+  - extension: any
+    commenter:
+      type: line
+      comment_char: '#'
+      trailing_lines: 0
+
