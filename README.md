@@ -107,7 +107,9 @@ over `HISTORY`, and exact matches are preferred over case-insensitive matches.
 
 A rake task `markdown:linkify` is created that automatically converts GitHub
 references to hyperlinks in your Markdown files and bare hyperlinks to
-readable links.
+readable links[^links].
+
+<!-- rumdl-disable MD013 -->
 
 | Input                                           | Output                                                            |
 | ----------------------------------------------- | ----------------------------------------------------------------- |
@@ -147,6 +149,8 @@ Query parameters and fragments are preserved in the link URL:
 > | `https://github.com/other/repo/issues/456`                  | `other/repo#456`           |
 > | `https://github.com/other/repo/issues/456#issuecomment-987` | `other/repo#456 (comment)` |
 
+<!-- rumdl-enable MD013 -->
+
 > [!IMPORTANT]
 >
 > Link transformation will be skipped in the following cases:
@@ -155,14 +159,14 @@ Query parameters and fragments are preserved in the link URL:
 > - Patterns already in links: `[#123](url)` or `<https://...>`
 > - Email addresses: `user@example.com`
 > - Mastodon handles: `@user@instance.com`
-> - Invalid usernames[^2]: `@-invalid`, `@foo--bar`
+> - Invalid usernames[^usernames]: `@-invalid`, `@foo--bar`
 
 The rest of your Markdown documentation should be unmodified.
 
 ##### Example
 
 If your README sets the `spec.metadata["bug_tracker_uri"]` to
-`https://github.com/cogswellcogs/sprocketkiller/issues`[^3], when you
+`https://github.com/cogswellcogs/sprocketkiller/issues`[^tracker], when you
 `markdown:linkify` against the CHANGELOG that looks like this:
 
 ```markdown
@@ -263,7 +267,7 @@ Hoe.spec "myproj" do
 end
 ```
 
-### Release Checklist (from `hoe-doofus`)
+### Release Checklist (From `hoe-doofus`)
 
 The release checklist feature has been incorporated from `hoe-doofus`,
 described as:
@@ -291,7 +295,7 @@ end
 The checklist is automatically disabled when executing a trusted publishing
 workflow.
 
-### Git Integration Tasks (from `hoe-git2`)
+### Git Integration Tasks (From `hoe-git2`)
 
 If Hoe::Halostatue cannot see that it is in a `.git` repository, these
 features will be deactivated.
@@ -313,7 +317,7 @@ In the following example with no other configuration, a `v1.0.0.beta.1` tag
 will be created and pushed to the `origin` remote.
 
 ```console
-$ rake git:tag VERSION=1.0.0 PRERELEASE=beta.1
+rake git:tag VERSION=1.0.0 PRERELEASE=beta.1
 ```
 
 The tag prefix can be set with `self.git_release_tag_prefix`, which defaults
@@ -325,7 +329,7 @@ which defaults to `["origin"]`.
 The tag will automatically be created when a release is pushed:
 
 ```console
-$ rake release VERSION=1.0.0 PRERELEASE=beta.1
+rake release VERSION=1.0.0 PRERELEASE=beta.1
 ```
 
 #### Features Not Included
@@ -337,7 +341,7 @@ prefer to manage my changelogs by hand.
 
 Listing the applied tags is better done with `git tag`.
 
-### Regenerating the Gem Spec (from `hoe-gemspec2`)
+### Regenerating the Gem Spec (From `hoe-gemspec2`)
 
 The ability to regenerate the gem specification using `rake gemspec` has been
 added from `hoe-gemspec2`. This variant adds support for reproducible builds
@@ -441,18 +445,17 @@ Hoe 4 and Git 2.37 or later.
 ## Installation
 
 ```console
-$ gem install hoe-halostatue
+gem install hoe-halostatue
 ```
 
-[^1]: Also includes discussions and pull requests
+[^links]: Also includes discussions and pull requests
 
-[^2]: GitHub username may only contain alphanumeric characters or hyphens, may
-    not have multiple consecutive hyphens, may not begin or end with a hyphen,
-    and may have at most 39 characters.
+[^usernames]: GitHub username may only contain alphanumeric characters or
+    hyphens, may not have multiple consecutive hyphens, may not begin or end
+    with a hyphen, and may have at most 39 characters.
 
-[^3]: ```markdown
-    - bugs: <https://github.com/cogswellcogs/sprocketkiller/issues
-    ```
+[^tracker]: Something like
+    `- bugs: <https://github.com/cogswellcogs/sprocketkiller/issues`
 
 [cc]: https://docs.cocogitto.io
 [cg]: https://changie.dev

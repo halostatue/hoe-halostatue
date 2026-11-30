@@ -2,8 +2,8 @@
 
 - Austin Ziegler ([@halostatue][gh-user-halostatue]) created Hoe::Halostatue.
 
-It would not be possible without Ryan Davis's [Hoe][hoe] and depends on the work
-of others in the Ruby community:
+It would not be possible without Ryan Davis's [Hoe][hoe] and depends on the
+work of others in the Ruby community:
 
 - James Tucker ([@raggi][gh-user-raggi]) for [`hoe-gemspec2`][hoe-gemspec2].
 - James Barnette ([@jbarnette][gh-user-jbarnette]) for
@@ -11,8 +11,9 @@ of others in the Ruby community:
   [`hoe-rubygems`][hoe-rubygems].
 - Mike Dalessio ([@flavorjones][gh-user-flavorjones]) for
   [`hoe-markdown`][hoe-markdown].
-- Samuel Giddins ([@segiddins][gh-user-segiddins]) for providing the inspiration
-  to make all of this work better for trusted publishing for RubyGems.
+- Samuel Giddins ([@segiddins][gh-user-segiddins]) for providing the
+  inspiration to make all of this work better for trusted publishing for
+  RubyGems.
 - Jean Boussier ([@byroot][gh-user-byroot]) for creating and pointing me to
   [RailsStrictWarnings][rsw].
 
