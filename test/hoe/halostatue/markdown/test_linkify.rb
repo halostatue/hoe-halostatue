@@ -519,7 +519,7 @@ class TestHoeHalostatueMarkdownLinkify < Minitest::Test
     testname = "test_golden_master_#{File.basename(filename, ".md").downcase}"
 
     define_method testname do
-      input = File.read(filename)
+      input = File.read(filename, encoding: "UTF-8")
 
       assert_unchanged input, message: "#{filename} should not change after linkification"
     end
